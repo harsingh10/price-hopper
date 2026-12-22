@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Price Hopper – Model benchmark</title>
+  <link rel="stylesheet" href="benchmark.css" />
+</head>
+<body>
+  <header>
+    <div class="logo-mark">₹</div>
+    <div>
+      <h1>Model benchmark</h1>
+      <p>The AI match check on 30 labelled product pairs: which model is right most often, follows the JSON schema, answers fastest and costs least</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div id="models"></div>
+      <div class="buttons">
+        <button id="run" class="primary">Run benchmark</button>
+        <button id="stop" hidden>Stop</button>
+        <button id="copy" class="ghost" disabled>Copy table as Markdown</button>
+      </div>
+      <p class="note" id="status"></p>
+    </section>
+
+    <section id="live" class="live"></section>
+
+    <section>
+      <h2>Results</h2>
+      <p class="note" id="when">No run yet. Click "Run benchmark" (about 3–5 minutes; both models run side by side).</p>
+      <div class="tablewrap"><table id="table"></table></div>
+      <ul class="defs">
+        <li><b>Success</b>: <code>same_product</code> and <code>recommendation</code> both match the label. A check that got no reply counts as a miss.</li>
+        <li><b>Valid JSON</b>: the reply parses and passes the schema in <code>llm-core.js</code>, on the first try and after the one retry that sends the validator's errors back. Counted over checks that got a reply.</li>
+        <li><b>Accuracy when replied</b>: success over the checks where the API answered, so Google "high demand" errors don't hide how well the model decides.</li>
+        <li><b>First token</b>: time until the first streamed piece arrived. <b>Latency</b>: until the full reply was validated (incl. retry). Waits to stay under the free tier's 15 requests a minute are not counted.</li>
+        <li><b>Cost</b>: measured tokens × Gemini API paid-tier price per 1M tokens (Dec 2026): Flash-Lite $0.30 in / $2.50 out; Gemma 4 free. The run itself uses your key's free tier.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Per task</h2>
+      <div class="tablewrap"><table id="grid" class="grid"></table></div>
+    </section>
+  </main>
+
+  <script src="ProductAuthentication/llm-core.js"></script>
+  <script src="ProductAuthentication/VerifyGemini.js"></script>
+  <script src="benchmark.js"></script>
+</body>
+</html>

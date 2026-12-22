@@ -1,0 +1,4 @@
+.env
+.env.*
+bench/results/
+.DS_Store
