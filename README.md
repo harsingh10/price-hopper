@@ -1,4 +1,4 @@
-# Price Hopper (v1.7.2)
+# Price Hopper (v1.7.3)
 
 Compare any product across the shopping sites you choose.
 
@@ -8,7 +8,40 @@ Compare any product across the shopping sites you choose.
 - "Open all in tabs instead" opens every ticked site's search in background tabs.
 - Your site choices are saved.
 
-Install: chrome://extensions -> Developer mode -> Load unpacked -> select this folder.
+## How to use
+
+### 1. Install
+1. Download this repository: **Code → Download ZIP** on GitHub, then unzip it, or run `git clone`.
+2. In Chrome, open `chrome://extensions`.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select the project folder, the one that contains `manifest.json`.
+5. Pin **Price Hopper** from the puzzle-piece (Extensions) menu so its icon stays in the toolbar.
+
+To update after pulling new code, click the reload ↻ button on the Price Hopper card in `chrome://extensions`.
+
+### 2. Compare prices
+1. Open a product page on any shopping site (Amazon, Flipkart, Croma, …), or select a product name on any page.
+2. Click the Price Hopper icon. The product name is filled in for you. If nothing is detected, type a name such as `Sony WH-1000XM5`.
+3. Choose **Short name** (the default; finds more results) or **Full title** (stricter).
+4. Under **Compare on**, tick the sites you want. **+ Add site** adds your own (name + website).
+5. Click **Compare prices** (or press Enter). Keep the popup open while it searches; each site can take up to about 20 seconds.
+6. Read the results:
+   - **Likely match**: the same product. **Best price** marks the cheapest one.
+   - **Check variant**: a close match whose size, colour, pack or model doesn't fully line up. Check it before buying.
+   - **Open**: opens that listing. **Search**: opens the site's search when no match was found.
+   - **Open all in tabs instead**: opens every ticked site's search in background tabs.
+
+### 3. Optional: AI match check
+The AI check makes a second pass on each found listing, to confirm it is the same product and not an accessory or spare part.
+1. Get a free API key from [Google AI Studio](https://aistudio.google.com/apikey). Sign in, then click **Create API key**.
+2. In the popup, open **AI match check** at the bottom.
+3. Choose **Gemini 3.5 Flash-Lite (fast)** or **Gemma 4 (free)**, and paste your key. Leave the model box blank to use the default.
+4. Run a comparison. While each site is checked you'll see the AI reply streaming in; the result card then shows **AI checked** (hover over it for the reason) or **AI check failed**.
+
+The key is stored only in this browser (`chrome.storage.local`). Product titles and prices are sent to Google for the check.
+
+### 4. Optional: model benchmark
+In the popup footer, click **Model benchmark**. In the page that opens, click **Run benchmark**: it tests both models on 30 labelled product pairs (about 3–5 minutes on the free tier) and shows success, valid-JSON rate, latency and cost.
 
 ## AI match check (ProductAuthentication/)
 
